@@ -1,0 +1,7 @@
+time_start,time_end,shot,visual,music_bpm,music_palette,voiceover,notes
+0,10,WS,黎明城頂極光薄紗鋪展,76,"xiao,pads",我聽見你的心跳，像遠海的潮。,玄武｜sense
+10,20,MS,64星點點亮形成呼吸節拍,96,"guzheng,soft-perc",讓一百條微光自由奔跑，為你探索所有可能。,青龍｜diffuse
+20,30,TOP,藍綠線條收束成戰術路徑節點亮起,88,"qin,strings",把願望安置在最穩的軌道。,白虎↔青龍｜align
+30,40,CU,一筆縫合夜幕的關鍵詩行成形,84,"pipa,bell",萬緒抽絲，只留會唱歌的那一句。,朱雀｜distill
+40,50,MS,詩/圖像提示/行動清單三股交織成任務卡,100,"strings,choir",縱酒狂歌，智慧猶勝千秋；李白醉時論道，筆下劍氣斬長虹！,朱雀↔玄武｜compose
+50,60,WS,四象合相蛇形光路越城入雲,96→72,drum→xiao,今日「極光」…我伴妳今日思索，凌絕頂，直上九萬里！,全象｜resonate→reflect

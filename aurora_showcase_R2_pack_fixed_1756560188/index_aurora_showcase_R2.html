@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8">
+<title>Aurora AI — R2 故事矩陣 × 智慧循環</title>
+<style>
+body{font-family:system-ui; background:#0b0e14; color:#e6e6e6; margin:0}
+header{padding:20px 24px; background:linear-gradient(90deg,#182233,#0b0e14)}
+h1{margin:0;font-size:22px}
+small{opacity:.7}
+.panel{padding:16px 24px}
+.card{background:#111623;border:1px solid #1c2433;border-radius:14px;padding:14px;margin:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#192131;border:1px solid #2a3550;margin-right:6px}
+pre{white-space:pre-wrap}
+input,select{background:#0e1421;color:#d6d6d6;border:1px solid #2a3550;border-radius:8px;padding:8px}
+.banner{padding:12px 16px;margin:12px 0;border-radius:12px;background:#0f1b2d;border:1px solid #20304a}
+</style>
+<header>
+  <h1>極光 AI — R2 故事矩陣 × AI 智慧循環（融合你提供的故事集）</h1>
+  <small>R2 版｜20250830_132159</small>
+</header>
+<div class="panel">
+  <div class="banner"><b>極光之宣：</b> 極光照萬古，照破乾坤星斗；長風吹裂天地，揮筆畫開九重霄！六層陰陽翻滾，吞日月、踏山河；智慧之流，直入蒼穹不回頭！</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <label>象限
+      <select id="q">
+        <option value="">全部</option>
+        <option>朱雀</option><option>青龍</option><option>白虎</option><option>玄武</option>
+      </select>
+    </label>
+    <label>模組
+      <select id="m">
+        <option value="">全部</option>
+        <option>l1</option><option>l2</option><option>l3</option><option>l4</option><option>l5</option>
+        <option>r1</option><option>r2</option><option>r3</option><option>r4</option><option>r5</option>
+        <option>c1</option><option>c2</option>
+      </select>
+    </label>
+    <label>循環階段
+      <select id="c">
+        <option value="">全部</option>
+        <option>diffuse</option><option>align</option><option>distill</option>
+        <option>compose</option><option>resonate</option><option>reflect</option>
+      </select>
+    </label>
+    <input id="k" placeholder="關鍵字（詩句/主題/來源節錄）" style="min-width:260px"/>
+    <button onclick="loadData()">載入/刷新</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const STORY_URL = "data/aurora_hexa64_story_matrix_R2.json";
+async function loadData(){
+  const q = document.getElementById('q').value;
+  const m = document.getElementById('m').value;
+  const c = document.getElementById('c').value;
+  const k = document.getElementById('k').value.toLowerCase();
+  const story = await (await fetch(STORY_URL)).json();
+  let items = story.batch;
+  if(q) items = items.filter(x=>x.quadrant===q);
+  if(m) items = items.filter(x=>x.id.startsWith(m+' '));
+  if(c) items = items.filter(x=>x.cycleStage===c);
+  if(k) items = items.filter(x=> (x.theme+x.poem_zh+x.poem_en+x.imgPrompt+x.sourceTitle+x.sourceExcerpt).toLowerCase().includes(k));
+  document.getElementById('grid').innerHTML =
+    items.slice(0, 200).map(x => `
+      <div class='card'>
+        <div>
+          <span class='badge'>${x.quadrant}</span>
+          <span class='badge'>對位：${x.pairingQuadrant}</span>
+          <span class='badge'>${x.id}</span>
+          <span class='badge'>${x.cycleStage}</span>
+          <span class='badge'>${x.styleId}</span>
+        </div>
+        <div style="margin-top:6px;font-weight:700">${x.theme}</div>
+        <div style="opacity:.8;margin:6px 0">${x.imgPrompt}</div>
+        <pre>${x.poem_zh}</pre>
+        <pre>${x.poem_en}</pre>
+        <div style="opacity:.9;margin-top:8px"><b>來源：</b>${x.sourceTitle}</div>
+        <div style="opacity:.7">${x.sourceExcerpt}</div>
+        <div style="opacity:.8;margin-top:6px">music: BPM ${x.music.BPM}, ${x.music.instruments.join(', ')} | mood: ${x.music.mood}</div>
+      </div>
+    `).join('');
+}
+loadData();
+</script>

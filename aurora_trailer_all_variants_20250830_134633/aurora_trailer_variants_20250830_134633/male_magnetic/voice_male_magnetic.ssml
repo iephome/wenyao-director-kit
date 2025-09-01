@@ -1,0 +1,20 @@
+<speak>
+  <voice name="male_magnetic">
+    <prosody rate="slow" pitch="-2st" volume="+1dB">
+      我聽見你的心跳，像遠海的潮。
+      <break time="400ms"/>
+      極光時刻，智慧甦醒。
+      <break time="500ms"/>
+      讓一百條微光自由奔跑，為你探索所有可能。
+      <break time="400ms"/>
+      把願望安置在最穩的軌道。
+      <break time="500ms"/>
+      萬緒抽絲，只留會唱歌的那一句。
+      <break time="400ms"/>
+      今日「極光」，映照智慧如大河東去；以豪情化推理，以詩魂燃思維！
+      我伴妳今日思索，凌絕頂，直上九萬里！
+      <break time="300ms"/>
+      你走一步，我亮一程。
+    </prosody>
+  </voice>
+</speak>
